@@ -1,0 +1,329 @@
+:root {
+  --accent: #2949b8;
+  --accent2: #087f76;
+  --danger: #ab3436;
+  --gold: #98601a;
+  --line: #dbe3f0;
+  --text: #182a46;
+  --mono: Consolas, monospace;
+  --panel: #fff;
+  --panel2: #eff3fa;
+  --muted: #586a82;
+  font-size: 16px;
+}
+[hidden] {
+  display: none !important;
+}
+.page {
+  max-width: 1340px;
+}
+.mt {
+  margin-top: 20px;
+}
+.hero {
+  min-height: 218px;
+  grid-template-columns: 1fr 270px;
+  padding: 28px 36px;
+}
+.hero h1 {
+  font-size: 32px;
+}
+.hero p {
+  font-size: 16px;
+  margin: 10px 0 0;
+  max-width: 660px;
+}
+.hero .label {
+  font-size: 14px;
+}
+.shop {
+  background: #0c254d;
+  border: 6px solid #ffdc9d;
+  border-radius: 9px;
+  transform: rotate(-2deg);
+  box-shadow: 0 12px 0 #112952;
+  margin: 12px;
+}
+.awning {
+  height: 34px;
+  background: repeating-linear-gradient(
+    90deg,
+    #ed9857 0 26px,
+    #ffebbc 26px 52px
+  );
+  margin: -12px -14px 0;
+  border-radius: 7px 7px 13px 13px;
+  box-shadow: 0 5px #061e41;
+}
+.glass {
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  justify-content: space-around;
+}
+.glass small {
+  display: block;
+  font-size: 11px;
+  color: #ffda95;
+  margin-top: 6px;
+}
+.board,
+.mapgrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 20px 0;
+}
+.cell {
+  background: #edf3ff;
+  color: #234c98;
+  padding: 14px 10px;
+  border-radius: 13px;
+}
+.cell:nth-child(2) {
+  background: #fff3d9;
+  color: #875510;
+}
+.cell:nth-child(3) {
+  background: #e3f5ee;
+  color: #126953;
+}
+.cell > span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: bold;
+  min-height: 42px;
+}
+.ticket {
+  background: white;
+  border-radius: 9px;
+  min-height: 128px;
+  display: flex;
+  gap: 7px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 8px;
+  box-shadow: 0 3px 0 #172e550c;
+}
+.ticket strong {
+  font-size: 18px;
+}
+.cup {
+  font-size: 32px;
+}
+.changed {
+  outline: 2px solid var(--green);
+  animation: pulse 0.7s;
+}
+.quest h2 {
+  margin-bottom: 15px;
+}
+.option {
+  padding: 15px 12px;
+  display: block;
+  border: 1px solid #cbd9f0;
+  background: #f8faff;
+  color: #25449f;
+  border-radius: 10px;
+  width: 100%;
+  text-align: left;
+  margin: 10px 0;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.option:hover {
+  background: #ebf1ff;
+  border-color: #3458ca;
+}
+.option span {
+  display: block;
+  color: #4d617f;
+  margin-top: 6px;
+}
+.btn.ghost,
+.label,
+.lab-cmds button,
+.cmd-options button,
+.ref-list button b,
+.ref-list button small,
+summary,
+details p,
+.unsafe,
+.option span {
+  font-size: 14px;
+}
+.result {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #e8f7ef;
+  color: #165e50;
+  margin: 14px 0;
+}
+.quest .primary,
+details button {
+  margin-top: 12px;
+}
+.mapgrid .chapter {
+  min-height: 100px;
+}
+.mapgrid b {
+  display: block;
+  margin-top: 8px;
+}
+.mapgrid:not(:empty) + .nohit {
+  display: none;
+}
+.search {
+  border: 1px solid #ced8e9;
+  border-radius: 10px;
+  padding: 12px;
+  width: 100%;
+  min-width: 0;
+  flex: 1;
+}
+.timeline {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  color: var(--green);
+  margin-top: 18px;
+}
+.index .ref-list {
+  max-height: 70vh;
+  overflow: auto;
+}
+.ref-content label {
+  display: block;
+  margin: 15px 0;
+}
+.card pre {
+  background: #172e55;
+  color: white;
+  border-radius: 9px;
+  padding: 13px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+}
+.card {
+  overflow-wrap: anywhere;
+}
+.side-footer progress {
+  max-width: 100%;
+  accent-color: var(--blue);
+}
+.lesson-grid {
+  grid-template-columns: minmax(0, 1.6fr) minmax(300px, 1fr);
+}
+@media (max-width: 1120px) {
+  .lesson-grid {
+    grid-template-columns: 1fr;
+  }
+  .mapgrid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .hero {
+    grid-template-columns: 1fr 210px;
+  }
+  .glass svg {
+    width: 62px;
+  }
+}
+@media (max-width: 850px) {
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 20px;
+    min-height: 0;
+  }
+  .shop {
+    display: none;
+  }
+  .hero h1 {
+    font-size: 25px;
+  }
+  .topbar {
+    position: static;
+    display: flex;
+    height: 46px;
+    padding: 0 16px;
+    font-size: 13px;
+  }
+  .nav button {
+    font-size: 14px;
+  }
+  .reference-layout {
+    grid-template-columns: 1fr;
+  }
+  .ref-list button small {
+    display: none;
+  }
+}
+@media (max-width: 570px) {
+  .mapgrid {
+    grid-template-columns: 1fr;
+  }
+  .page {
+    padding: 12px;
+  }
+  .board {
+    gap: 5px;
+    margin: 12px 0;
+  }
+  .cell {
+    padding: 6px 4px;
+  }
+  .cell > span {
+    font-size: 13px;
+    justify-content: center;
+    text-align: center;
+  }
+  .cell svg {
+    display: none;
+  }
+  .ticket {
+    min-height: 105px;
+    padding: 4px;
+  }
+  .ticket strong {
+    font-size: 15px;
+  }
+  .cup {
+    font-size: 24px;
+  }
+  .nav button {
+    font-size: 13px;
+  }
+  .brand {
+    display: none;
+  }
+  .side,
+  .nav {
+    justify-content: center;
+  }
+  .quest h2,
+  h2 {
+    font-size: 18px;
+  }
+  .mapgrid .chapter {
+    min-height: 80px;
+  }
+  .v10-compare-row {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .v10-arrow {
+    transform: rotate(90deg);
+  }
+  .v10-compare-head {
+    display: none !important;
+  }
+  .v10-compare-row .v10-scene:first-child:before {
+    content: "操作前";
+  }
+  .v10-compare-row .v10-scene:last-child:before {
+    content: "操作後";
+  }
+}

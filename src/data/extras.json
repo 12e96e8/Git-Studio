@@ -1,0 +1,123 @@
+{
+  "chapters": [
+    [
+      "00",
+      "從零認識 Git",
+      "為什麼需要歷史？先學三個位置。",
+      "book"
+    ],
+    [
+      "01",
+      "保存第一份版本",
+      "初始化、挑選、檢查、提交。",
+      "terminal"
+    ],
+    [
+      "02",
+      "讀懂歷史與差異",
+      "知道程式究竟改了什麼。",
+      "search"
+    ],
+    [
+      "03",
+      "分支與整合",
+      "兩個人如何各自開發又合作。",
+      "branch"
+    ],
+    [
+      "04",
+      "修復與保護工作",
+      "區分撤銷、還原、回退與暫存。",
+      "life"
+    ],
+    [
+      "05",
+      "團隊與遠端",
+      "取得、整合、分享，三件不同的事。",
+      "users"
+    ],
+    [
+      "06",
+      "進階歷史與專案",
+      "重整歷史、找 Bug、管理多個工作區。",
+      "lab"
+    ]
+  ],
+  "tasks": [
+    [
+      "add",
+      0,
+      "只保存改價，不交私人筆記"
+    ],
+    [
+      "commit",
+      0,
+      "保存 $90 而不是 $95"
+    ],
+    [
+      "branch",
+      2,
+      "確認刪除未合併分支會發生什麼"
+    ],
+    [
+      "merge",
+      5,
+      "解讀價格合併衝突"
+    ],
+    [
+      "fetch",
+      0,
+      "先取得同事進度"
+    ],
+    [
+      "pull",
+      1,
+      "快轉失敗後檢查狀態"
+    ],
+    [
+      "reset",
+      0,
+      "保留修改並退回上一提交"
+    ],
+    [
+      "reflog",
+      1,
+      "找回遺失的提交"
+    ],
+    [
+      "stash",
+      4,
+      "取回暫存工作"
+    ],
+    [
+      "rebase",
+      0,
+      "將照片接到新基底"
+    ],
+    [
+      "submodule",
+      1,
+      "檢出父專案指定版本"
+    ]
+  ],
+  "practice": [
+    [
+      "第一組：三區域",
+      "建立全新、獨立的練習 repo。每一行可在 PowerShell 執行。",
+      "$lab = Join-Path $env:TEMP ('git-cafe-' + [guid]::NewGuid())\nNew-Item -ItemType Directory $lab | Out-Null\nSet-Location $lab\ngit init -b main\ngit config user.name \"Cafe Student\"\ngit config user.email \"student@example.invalid\"\nSet-Content menu.txt 'price=80' -Encoding utf8\ngit add menu.txt\ngit commit -m \"Initial menu\"\nSet-Content menu.txt 'price=90' -Encoding utf8\ngit add menu.txt\nSet-Content menu.txt 'price=95' -Encoding utf8\ngit status --short\ngit diff\ngit diff --cached\ngit diff HEAD",
+      "應出現 MM menu.txt；diff 比較 90→95，cached 比較 80→90，HEAD 比較 80→95。"
+    ],
+    [
+      "第二組：提交與救援",
+      "在第一組練習目錄中繼續。保留自己的修改，不碰真實專案。",
+      "git commit -m \"Raise price\"\ngit show HEAD:menu.txt\ngit reset --soft HEAD~1\ngit status --short\ngit reflog\ngit branch rescue 'HEAD@{1}'\ngit log --all --oneline --graph",
+      "show 讀到 $90；soft reset 後工作檔仍 $95，Index $90。救援分支指回前一提交（確認 reflog 後再執行）。"
+    ],
+    [
+      "第三組：分支與合併",
+      "另建一個獨立練習 repo，觀察快轉與分岔。",
+      "$lab = Join-Path $env:TEMP ('git-branches-' + [guid]::NewGuid())\nNew-Item -ItemType Directory $lab | Out-Null\nSet-Location $lab\ngit init -b main\ngit config user.name \"Cafe Student\"\ngit config user.email \"student@example.invalid\"\nSet-Content menu.txt 'price=80'\ngit add .\ngit commit -m \"Initial\"\ngit switch -c photo\nSet-Content photo.txt 'sea photo'\ngit add photo.txt\ngit commit -m \"Add photo\"\ngit switch main\nSet-Content menu.txt 'price=90'\ngit add menu.txt\ngit commit -m \"Raise price\"\ngit merge --ff-only photo\ngit log --all --graph --oneline\ngit merge --no-edit photo\ngit log --all --graph --oneline",
+      "--ff-only 應拒絕分岔整合；最後 merge 建立兩父提交（若無衝突）。"
+    ]
+  ]
+}
